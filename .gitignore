@@ -37,6 +37,8 @@ temp/
 
 # Database
 *.sqlite3
+*.db
+/backend/personalaibrain.db
 
 # Storage
 /storage/uploads/

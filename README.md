@@ -17,15 +17,21 @@ A simple tracker application to learn the fundamentals of Python and AI/ML conce
 
 ```
 Simple_project/
-├── backend/        # FastAPI application
-├── frontend/       # React + Vite frontend
+├── backend/        # FastAPI application (implemented + tested)
+├── frontend/       # React + Vite frontend (scaffold to be added)
 ├── database/       # SQL schema and migrations
 ├── docs/           # Documentation
 ├── docker-compose.yml
 └── README.md
 ```
 
-## Getting Started
+## ✅ Current Status
+
+- **Backend** — implemented: FastAPI app under `backend/` with the full `/api/v1` contract from `docs/API.md` (auth, sources, conversations, knowledge, plans, activities, analytics), SQLAlchemy models matching `database/init.sql`, JWT auth, and a passing test suite (`python3 -m unittest backend.test_main` → 9/9).
+- **Frontend** — not yet implemented (React + TypeScript + Tailwind scaffold to be added; see `docs/ARCHITECTURE.md`).
+- **Database** — full PostgreSQL + pgvector schema in `database/init.sql`; backend runs on SQLite locally for development and targets PostgreSQL via `DATABASE_URL` in production.
+
+## 🛠️ Getting Started
 
 ### Prerequisites
 
@@ -33,15 +39,32 @@ Simple_project/
 - Node.js 18+
 - Docker & Docker Compose
 
-### Run with Docker (recommended)
+### Run backend locally
 
 ```bash
-git clone https://github.com/aloknidhi/Simple_project.git
-cd Simple_project
+cd backend
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 
-cp backend/.env.example backend/.env
-# edit backend/.env with your settings
+# Run tests
+python3 -m unittest backend.test_main
 
+# Start the API server
+uvicorn backend.main:app --host 0.0.0.0 --port 8000
+```
+
+### Setup frontend (placeholder — React scaffold to be added)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Run all services with Docker
+
+```bash
 docker-compose up
 ```
 
@@ -52,29 +75,11 @@ Services:
 - Interactive API docs: http://localhost:8000/docs
 - pgAdmin: http://localhost:5050
 
-### Run backend locally
-
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
-
-### Run frontend locally
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
 ## Core API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | /healthz | Health check |
+| GET | /health | Health check |
 | POST | /api/v1/auth/register | Register a new user |
 | POST | /api/v1/auth/login | Login and receive a JWT token |
 | GET | /api/v1/auth/me | Get current user profile |
